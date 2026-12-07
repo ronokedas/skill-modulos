@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info:
+  title: Sistema Exemplo
+  version: '1'
+paths:
+  /api/modulo-a/registros-a:
+    get:
+      operationId: listarRegistrosA
+    post:
+      operationId: criarRegistroA
+  /api/modulo-b/registros-b:
+    get:
+      operationId: listarRegistrosB
+    post:
+      operationId: criarRegistroB

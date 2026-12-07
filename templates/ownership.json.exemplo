@@ -1,0 +1,59 @@
+{
+    "compartilhados": [
+        "docker-compose.yml",
+        "docker-compose.dev.yml",
+        "Dockerfile",
+        ".env.example",
+        "package.json",
+        "package-lock.json",
+        "DESIGN.md",
+        "PLANO/contrato/**",
+        "frontend/src/app/**",
+        "frontend/src/styles/**"
+    ],
+    "modulos": [
+        {
+            "branch": "modulo/modulo-a",
+            "compose_project": "sistema-exemplo-modulo-a",
+            "globs": [
+                "backend/modules/modulo-a/**",
+                "frontend/src/features/modulo-a/**"
+            ],
+            "nome": "modulo-a",
+            "operationIds": [
+                "listarRegistrosA",
+                "criarRegistroA"
+            ],
+            "portas": [
+                8111,
+                8112
+            ],
+            "tabelas": [
+                "modulo_a_registro_a"
+            ],
+            "worktree": ".worktrees/modulo-a"
+        },
+        {
+            "branch": "modulo/modulo-b",
+            "compose_project": "sistema-exemplo-modulo-b",
+            "globs": [
+                "backend/modules/modulo-b/**",
+                "frontend/src/features/modulo-b/**"
+            ],
+            "nome": "modulo-b",
+            "operationIds": [
+                "listarRegistrosB",
+                "criarRegistroB"
+            ],
+            "portas": [
+                8121,
+                8122
+            ],
+            "tabelas": [
+                "modulo_b_registro_b"
+            ],
+            "worktree": ".worktrees/modulo-b"
+        }
+    ],
+    "projeto": "slug-do-projeto"
+}

@@ -1,0 +1,13 @@
+# Temporários e caches locais — nunca versionar.
+# Conservador de propósito: nada aqui pode esconder arquivo da skill
+# (em especial as fixtures de scripts/testes/, que são versionadas).
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.log
+*.tmp
+tmp/
+captures/
+.DS_Store
+Thumbs.db

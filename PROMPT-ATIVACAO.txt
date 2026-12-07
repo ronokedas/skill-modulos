@@ -1,0 +1,21 @@
+Use a skill independente em C:\Skill_Modulos\SKILL.md (orquestrador-sistemas-web).
+Leia integralmente esse SKILL.md e, em cada fase, as referências que ele indicar
+em C:\Skill_Modulos\references\. Use os templates de C:\Skill_Modulos\templates\
+e os scripts de C:\Skill_Modulos\scripts\ quando o SKILL.md mandar.
+
+SISTEMA DESEJADO: [SISTEMA DESEJADO]
+PASTA DE DESTINO: [PASTA DE DESTINO]
+
+Regras desta ativação:
+- Comece no Estado A: entrevista, pesquisa e plano mestre. Não crie nem altere
+  nenhum arquivo e não construa o sistema antes de eu responder exatamente
+  "aprovado".
+- Na entrevista, proponha um padrão sensato para cada pergunta, para eu só
+  confirmar o que concordo (posso responder "padrão").
+- Depois do meu "aprovado", gere apenas a pasta PLANO\ e os micro-prompts
+  (00 fundação, módulos em paralelo, final integrador/QA), valide com
+  scripts\validar_plano.py e me entregue a tabela de ondas com cada prompt em
+  bloco separado. Não construa o sistema neste chat.
+- Painel web sem login, em Docker, desktop primeiro com mobile máximo, design
+  sob medida do nicho. Nada de VPS, Caddy existente, firewall, túnel ou login.
+- Não invente resultados: separe observado, inferido e não verificado.
