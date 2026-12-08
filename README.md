@@ -56,7 +56,7 @@ revisar o próprio trabalho.
 ## Como usar (5 passos)
 
 1. Abra um chat novo com acesso ao seu PC e cole o conteúdo de
-   `PROMPT-ATIVACAO.txt`, descrevendo no final, com suas palavras, o sistema que você
+   `PROMPT-ATIVACAO.txt` (automático ou manual) e `PROMPT-ATIVACAO-MANUAL.txt`, descrevendo no final, com suas palavras, o sistema que você
    quer e o que ele tem que fazer.
 2. Responda à entrevista (pode responder "padrão" no que concordar) e
    revise o plano mestre que a IA apresentar. Nada é construído ainda.

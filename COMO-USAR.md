@@ -124,3 +124,6 @@ perder nada.
   então quem alcançar a porta controla o sistema. Por padrão ele só abre
   no seu PC; para usar no celular na rede de casa, siga o `LEIA-ME.md` do
   projeto e o aviso de risco dele.
+
+
+> Quer fazer tudo manualmente, sem OpenBot? Use o `PROMPT-ATIVACAO-MANUAL.txt`: mesmo fluxo, mas os prompts são entregues para você colar um a um.
