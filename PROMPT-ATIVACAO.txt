@@ -28,6 +28,12 @@ Como conduzir:
   local). Nada de VPS, Caddy existente, firewall, túnel ou login.
 - Padrão limpo: nenhum vestígio, dado ou requisito de sistema anterior.
   Cada sistema nasce só da minha descrição abaixo.
+- Na entrevista, pergunte se eu quero o modo automático OpenBot
+  (padrão sugerido: sim, se o pool de agentes estiver pronto): depois
+  do meu "aprovado", você dispara os prompts sozinho nos agentes do
+  OpenBot em ondas, sem eu colar nada (referência 12 da skill). Sem o
+  meu consentimento ou sem pool pronto, entregue os prompts para eu
+  colar manualmente.
 - Não invente resultados: separe observado, inferido e não verificado.
   Se algo não puder ser verificado, diga isso claramente.
 

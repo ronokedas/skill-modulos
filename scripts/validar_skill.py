@@ -6,15 +6,18 @@ Somente biblioteca padrão do Python 3. Saída 0 = ok; 1 = falhas listadas.
 
 Verifica: frontmatter (name = orquestrador-sistemas-web, description
 presente, <=1024 caracteres, com gatilho e gatilho negativo); SKILL.md
-<=500 linhas; referências 00-11 + FONTES presentes e citadas no SKILL.md;
+<=500 linhas; referências 00-12 + FONTES presentes e citadas no SKILL.md;
 links/caminhos relativos citados nos .md da raiz e de references/ existem
 (heurística: tokens `references/...`, `templates/...`, `scripts/...`,
 `examples/...` entre crases); templates de prompt contêm ciclo de
 engenharia, autoverificação, PROGRESSO, preflight e retomada (módulo);
 trava anti-vestígio presente: scripts/preflight_destino.py e seu teste
 existem e são citados no SKILL.md, no template da fundação, na
-referência 04 e no COMO-USAR.md; LICENSE e .gitignore presentes
-(preparação para GitHub/backup);
+referência 04 e no COMO-USAR.md; modo automático OpenBot presente:
+scripts/disparar_openbot.py, seu teste e a referência 12 existem e são
+citados no SKILL.md, no PROMPT-ATIVACAO.txt e no COMO-USAR.md
+(OpenBot/Codex são ferramentas genéricas permitidas); LICENSE e
+.gitignore presentes (preparação para GitHub/backup);
 trava anti-contaminação / padrão limpo: NENHUM arquivo da skill
 (inclusive fixtures; única exceção é este próprio validador, que lista
 os termos) pode conter nomes de sistemas, projetos, pessoas, pacotes ou
@@ -32,7 +35,7 @@ import re
 import sys
 from pathlib import Path
 
-REFS = [f"{i:02d}" for i in range(12)]  # 00..11
+REFS = [f"{i:02d}" for i in range(13)]  # 00..12
 TEMPLATES_PROMPT = ["prompt-00-fundacao.md", "prompt-modulo.md",
                     "prompt-final-integrador.md"]
 EXIGE_TEMPLATE = ["Ciclo de engenharia", "EXPLORE", "VERIFY", "REVIEW",
@@ -84,7 +87,7 @@ def validar(raiz: Path):
     if "padrão limpo" not in texto.lower():
         erro("SKILL.md: falta a regra de padrão limpo/reutilizável")
 
-    # Referências 00-11 + FONTES presentes e citadas.
+    # Referências 00-12 + FONTES presentes e citadas.
     refs_dir = raiz / "references"
     for num in REFS:
         achados = list(refs_dir.glob(f"{num}-*.md")) if refs_dir.is_dir() else []
@@ -128,6 +131,24 @@ def validar(raiz: Path):
             conteudo = arq.read_text(encoding="utf-8", errors="replace")
             if "preflight" not in conteudo.lower():
                 erro(f"{rel}: falta a trava anti-vestígio (preflight)")
+
+    # Modo automático OpenBot (disparo em ondas, referência 12).
+    for rel in ("scripts/disparar_openbot.py",
+                "scripts/testes/testar_disparador.py",
+                "references/12-modo-automatico-openbot.md"):
+        if not (raiz / rel).is_file():
+            erro(f"{rel} ausente")
+    if "disparar_openbot.py" not in texto:
+        erro("SKILL.md: falta o modo automático "
+             "(scripts/disparar_openbot.py)")
+    if "12-modo-automatico-openbot" not in texto:
+        erro("SKILL.md: falta citar references/12-modo-automatico-openbot.md")
+    for rel in ("PROMPT-ATIVACAO.txt", "COMO-USAR.md"):
+        arq = raiz / rel
+        if arq.is_file():
+            conteudo = arq.read_text(encoding="utf-8", errors="replace")
+            if "openbot" not in conteudo.lower():
+                erro(f"{rel}: falta o modo automático OpenBot")
 
     # Arquivos de texto da skill, INCLUSIVE fixtures (anti-contaminação
     # vale para tudo). Única exceção: este próprio validador.

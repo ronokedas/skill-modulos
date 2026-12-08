@@ -88,6 +88,20 @@ Se ele disser que não consegue ver as imagens, ele gera uma galeria
 (`RELATORIO\galeria.html`) para você olhar as telas e marca "revisão visual
 humana pendente" — ele não finge que viu.
 
+## Modo automático OpenBot (opcional — sem colar prompt)
+
+Se você usa o OpenBot, dá para pular os passos 2 a 4 de colar prompt:
+na entrevista a IA pergunta se você quer o modo automático e, com o
+seu "aprovado", ela mesma dispara os prompts nos agentes do OpenBot —
+fundação sozinha, módulos ao mesmo tempo, final por último — e te
+avisa quando terminar. Você só precisa, uma única vez, deixar um pool
+de agentes pronto no OpenBot com a permissão "Local scripts" ligada
+em cada um (a IA te guia nisso na primeira vez). Se algum agente parar
+pedindo uma decisão sua, ela te avisa e espera você responder no
+OpenBot; ela nunca responde por você. Se o OpenBot estiver fechado ou
+sem pool pronto, volta tudo ao modo manual de colar prompts, sem
+perder nada.
+
 ## Se um chat parar no meio
 
 - **Parou sem terminar:** abra um chat novo e cole **o mesmo prompt** de

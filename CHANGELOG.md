@@ -1,5 +1,42 @@
 # CHANGELOG — Skill Módulos (orquestrador-sistemas-web)
 
+## v2.3 — 2026-12-08 · modo automático OpenBot
+
+Motivo: colar 3 a 8 prompts na mão, um por chat, é o atrito que sobra
+depois do plano aprovado. Com consentimento, o disparo vira
+automático nos agentes do OpenBot — sem automatizar aba de navegador
+e sem afrouxar nenhuma trava da skill.
+
+- **Novo `scripts/disparar_openbot.py`** (só stdlib): lê o `PLANO/`,
+  descobre o pool pela CLI oficial do OpenBot (`list --json`) e
+  executa em ondas — fundação sozinha, módulos em paralelo (um agente
+  por módulo; agentes insuficientes enfileiram em lotes), final por
+  último. `agent new-chat` antes de cada disparo (contexto limpo),
+  prompt via stdin, `--id` estável por hash (retry idempotente),
+  `--dry-run`, `--agentes`, `--timeout`, `--max-paralelo` e resumo
+  `--json`. Gate entre ondas: exit 0 e, havendo arquivo em
+  `PLANO/status/`, marca de conclusão (sem arquivo, aviso e segue só
+  pelo exit). Exit 3 (agente esperando pessoa) para tudo e reporta,
+  sem responder pelo usuário. Nunca lê token nem arquivo interno do
+  OpenBot — só a CLI oficial.
+- **Nova `references/12-modo-automatico-openbot.md`**: setup único do
+  pool (a CLI não cria agentes; "Local scripts" ligado manualmente em
+  cada agente), fluxo de ondas/gates, limites (30 mensagens/hora por
+  agente, timeout, exit 3), segurança (agentes têm acesso amplo;
+  contrato/ownership/preflight são as travas; nunca disparar sem
+  `aprovado` + validador verde) e fallback manual.
+- **Novo `scripts/testes/testar_disparador.py`** com CLI falsa:
+  dry-run não dispara, ordem de ondas com paralelismo real, new-chat
+  antes de cada run, exit 3 para sem disparar o final, pool pequeno
+  enfileira, gate de status sem conclusão segura a onda seguinte.
+- **Fluxo**: SKILL.md ganha o passo opcional 5b/7 no Estado B (só com
+  consentimento no plano aprovado); PROMPT-ATIVACAO oferece o modo
+  automático como padrão perguntado na entrevista; COMO-USAR explica
+  em linguagem simples; modo manual intacto como padrão e fallback.
+- **`scripts/validar_skill.py`** passa a exigir disparador, teste,
+  referência 12 e menções; anti-contaminação mantida (OpenBot/Codex
+  são ferramentas genéricas permitidas).
+
 ## v2.2 — 2026-12-07 · trava anti-vestígio + GitHub/backup
 
 Motivo: sistema novo não pode colidir com vestígio de sistema anterior

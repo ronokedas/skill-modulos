@@ -9,6 +9,18 @@ visualmente e entrega 100% pronto para uso real.
 Não depende de nenhum outro pacote, pasta ou repositório. Vive sozinha
 em `C:\Skill_Modulos` (ou na pasta onde você clonar — ver "Instalação").
 
+## v2.3 — modo automático OpenBot (disparo sem colar prompt)
+
+Com o consentimento no plano aprovado, depois do "aprovado" a IA
+dispara os prompts sozinha nos agentes do OpenBot
+(`scripts/disparar_openbot.py`, só pela CLI oficial): fundação
+sozinha, módulos em paralelo (um agente por módulo), final por
+último, contexto limpo antes de cada prompt e gate de status entre
+ondas. Agente esperando pessoa = para e avisa, nunca responde por
+você. Sem pool pronto ou sem consentimento, o modo manual de colar
+prompts continua igual. Detalhe em
+`references/12-modo-automatico-openbot.md`.
+
 ## v2.2 — trava anti-vestígio + pronta para GitHub/backup
 
 Antes de apresentar o plano e de novo na fundação, a skill roda
@@ -69,6 +81,7 @@ git clone <URL-DO-REPOSITORIO> C:\Skill_Modulos
 python C:\Skill_Modulos\scripts\validar_skill.py
 python C:\Skill_Modulos\scripts\testes\rodar_testes.py
 python C:\Skill_Modulos\scripts\testes\testar_preflight.py
+python C:\Skill_Modulos\scripts\testes\testar_disparador.py
 ```
 
 Se clonar para outra pasta, troque o caminho `C:\Skill_Modulos` pelo
@@ -93,7 +106,7 @@ C:\Skill_Modulos\
 ├── README.md                 este arquivo
 ├── COMO-USAR.md              passo a passo para você
 ├── PROMPT-ATIVACAO.txt       micro-prompt pronto para colar num chat novo
-├── references\               o conhecimento detalhado (00 núcleo a 11 + FONTES)
+├── references\               o conhecimento detalhado (00 núcleo a 12 + FONTES)
 ├── templates\                modelos dos prompts gerados (00, módulo, final…)
 ├── scripts\                  validadores (plano e a própria skill) + hash + testes
 ├── examples\                 exemplo ilustrativo + cenários de avaliação
@@ -108,6 +121,7 @@ C:\Skill_Modulos\
   (contrato congelado com hash, ownership exclusivo, status por módulo) e
   isolamento (worktree, branch, portas e Docker próprios por módulo).
 - Só `aprovado` libera a geração dos prompts; a skill em si nunca constrói
-  o sistema — quem constrói são os chats dos prompts.
+  o sistema — quem constrói são os chats dos prompts (colados por você
+  ou, com seu consentimento, disparados nos agentes do OpenBot).
 - Nenhuma versão de tecnologia é fixada na skill: a IA verifica as versões
   estáveis no dia do uso.
