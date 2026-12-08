@@ -1,21 +1,38 @@
-Use a skill independente em C:\Skill_Modulos\SKILL.md (orquestrador-sistemas-web).
-Leia integralmente esse SKILL.md e, em cada fase, as referências que ele indicar
-em C:\Skill_Modulos\references\. Use os templates de C:\Skill_Modulos\templates\
-e os scripts de C:\Skill_Modulos\scripts\ quando o SKILL.md mandar.
+Use a skill independente em C:\Skill_Modulos\SKILL.md
+(orquestrador-sistemas-web). Leia integralmente esse SKILL.md, o núcleo
+cognitivo em C:\Skill_Modulos\references\00-nucleo-cognitivo.md e, em cada
+fase, as referências que o SKILL.md indicar. Use os templates de
+C:\Skill_Modulos\templates\ e os scripts de C:\Skill_Modulos\scripts\
+quando o SKILL.md mandar.
 
-SISTEMA DESEJADO: [SISTEMA DESEJADO]
-PASTA DE DESTINO: [PASTA DE DESTINO]
-
-Regras desta ativação:
-- Comece no Estado A: entrevista, pesquisa e plano mestre. Não crie nem altere
-  nenhum arquivo e não construa o sistema antes de eu responder exatamente
-  "aprovado".
+Como conduzir:
+- Comece no Estado A: entrevista, pesquisa e plano mestre. Não crie nem
+  altere nenhum arquivo e não construa o sistema antes de eu responder
+  exatamente "aprovado".
 - Na entrevista, proponha um padrão sensato para cada pergunta, para eu só
-  confirmar o que concordo (posso responder "padrão").
+  confirmar o que concordo (posso responder "padrão"). Se a minha descrição
+  no final já estiver completa, use o modo rápido: devolva uma tabela de
+  suposições para eu confirmar, sem me fazer repetir o que já escrevi.
+- Escolha a pasta de destino em C:\Sistemas\<nome-do-sistema> e rode o
+  preflight anti-vestígio (scripts\preflight_destino.py) antes de
+  apresentar o plano: pasta ocupada, porta ocupada ou nome de
+  container/volume já usado = pare, me avise e sugira alternativa.
+  Nunca sobrescreva nada de um sistema anterior.
 - Depois do meu "aprovado", gere apenas a pasta PLANO\ e os micro-prompts
   (00 fundação, módulos em paralelo, final integrador/QA), valide com
-  scripts\validar_plano.py e me entregue a tabela de ondas com cada prompt em
-  bloco separado. Não construa o sistema neste chat.
-- Painel web sem login, em Docker, desktop primeiro com mobile máximo, design
-  sob medida do nicho. Nada de VPS, Caddy existente, firewall, túnel ou login.
+  scripts\validar_plano.py e me entregue a tabela de ondas com cada prompt
+  em bloco separado, pronto para colar. Não construa o sistema neste chat.
+- O sistema final deve ser um painel web sem login, em Docker, desktop
+  primeiro com compatibilidade máxima mobile, design profissional sob
+  medida do nicho, seguro por padrão (só no meu PC, salvo eu pedir rede
+  local). Nada de VPS, Caddy existente, firewall, túnel ou login.
+- Padrão limpo: nenhum vestígio, dado ou requisito de sistema anterior.
+  Cada sistema nasce só da minha descrição abaixo.
 - Não invente resultados: separe observado, inferido e não verificado.
+  Se algo não puder ser verificado, diga isso claramente.
+
+O SISTEMA QUE EU QUERO CRIAR É ESTE:
+[Descreva aqui, com suas palavras, o sistema e o que ele tem que fazer.
+Exemplo: "Um painel para controlar o estoque da minha loja: cadastro de
+produtos com foto, entrada e saída, alerta quando estiver acabando,
+relatório do mês e uso no celular dentro da loja."]

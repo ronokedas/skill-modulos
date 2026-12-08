@@ -33,8 +33,8 @@ diferentes.
 
 1. Abra um chat novo.
 2. Abra `C:\Skill_Modulos\PROMPT-ATIVACAO.txt`, copie tudo, cole no chat e
-   troque `[SISTEMA DESEJADO]` pela sua ideia (pode ser um parágrafo
-   simples) e `[PASTA DE DESTINO]` pela pasta escolhida.
+   no final dele, descreva com suas palavras o sistema que você
+   quer e o que ele tem que fazer (pode ser um parágrafo simples).
 3. A IA vai fazer perguntas em rodadas. Cada pergunta já vem com um padrão
    sugerido: se concordar, responda só **"padrão"**. Se preferir, peça o
    **modo rápido**: você escreve um parágrafo e ela devolve uma tabela de
